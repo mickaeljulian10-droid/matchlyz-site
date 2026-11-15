@@ -379,6 +379,7 @@
     <div class="plan reveal"><h3>Essai gratuit</h3><div class="price"><span>0 €</span></div><div class="cyc">15 jours · sans carte bancaire</div><ul><li>Toutes les fonctionnalités</li><li>1 e-mail = 1 ordinateur</li><li>Aucun engagement</li></ul><a class="btn btn-ghost" href="#download">Télécharger l'app</a></div>
     <div class="plan pop reveal"><div class="badge">LE PLUS CHOISI</div><h3>MatchLyz</h3><div class="price"><span data-price="pro">9,90 €</span><small data-per="pro">/mois</small></div><div class="cyc" data-cyc="pro">Facturé mensuellement, sans engagement</div><ul><li>Tagging, Suivi IA, Terrain tactique</li><li>Statistiques &amp; rapports PDF</li><li>Montage, voix off &amp; export 4K</li><li>Mises à jour incluses</li></ul><a class="btn btn-green" id="ctaPro" href="https://buy.stripe.com/4gM6oI9KW4244dEdwibAs0t">S'abonner</a></div>
   </div>
+  <p class="reveal" style="max-width:640px;margin:18px auto 0;font-size:12.5px;color:var(--mut);line-height:1.6">Paiement sécurisé par Stripe · Résiliable à tout moment depuis « Gérer mon abonnement ». En vous abonnant, vous acceptez les <a href="/cgv.html" style="color:var(--green);text-decoration:underline">conditions générales de vente</a>. Accès immédiat : le droit de rétractation de 14 jours s'applique tant que votre code n'est pas activé dans l'application. TVA non applicable, art. 293 B du CGI.</p>
 </div></section>
 
 <!-- DOWNLOAD -->
@@ -419,7 +420,7 @@
       <div style="margin-top:6px"><a href="mailto:contact@matchlyz.com">contact@matchlyz.com</a></div>
     </div>
   </div>
-  <div class="legal" style="font-size:12px;margin-bottom:8px"><a href="#">Mentions légales</a> · <a href="#">CGV</a> · <a href="#">Confidentialité</a></div>
+  <div class="legal" style="font-size:12px;margin-bottom:8px"><a href="/mentions-legales.html">Mentions légales</a> · <a href="/cgv.html">CGV</a> · <a href="/confidentialite.html">Confidentialité</a></div>
   © <span id="yr"></span> MatchLyz. Tous droits réservés.
 </div></footer>
 
@@ -453,6 +454,35 @@
   document.querySelectorAll('a[href="#demo"]').forEach(function(a){ if(a!==hd) a.addEventListener('click',goDemo); });
   if(d) d.addEventListener('play',function(){ if(h&&!h.paused) h.pause(); });
 })();
+</script>
+<script>
+/* MatchLyz — mesure d'audience SANS cookie + attribution des ventes (données anonymes, base MatchLyz en UE) */
+(function(){try{
+  var K='sb_publishable_tPQGnwz9tHPDsqpQfjtJgQ_TAizrla3', U='https://jxdllldczacbojonscpm.supabase.co/rest/v1/rpc/mlz_track';
+  var q=new URLSearchParams(location.search), ss=null; try{ ss=window.sessionStorage; }catch(e){}
+  var v=''; try{ v=ss&&ss.getItem('mlz_v')||''; if(!v){ v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); ss&&ss.setItem('mlz_v',v); } }catch(e){ v='x'+Math.random().toString(36).slice(2,9); }
+  var utm={us:q.get('utm_source')||'',um:q.get('utm_medium')||'',uc:q.get('utm_campaign')||'',ut:q.get('utm_content')||''};
+  try{ if(utm.us){ ss&&ss.setItem('mlz_utm',JSON.stringify(utm)); } else { var su=ss&&ss.getItem('mlz_utm'); if(su)utm=JSON.parse(su); } }catch(e){}
+  var ref=''; try{ if(document.referrer){ var h=new URL(document.referrer).hostname.replace(/^www\./,''); if(h&&h!==location.hostname.replace(/^www\./,''))ref=h; } }catch(e){}
+  try{ if(ref){ ss&&ss.setItem('mlz_ref',ref); } else { ref=(ss&&ss.getItem('mlz_ref'))||''; } }catch(e){}
+  var dev=/iPad|Tablet/i.test(navigator.userAgent)?'tablette':(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'ordinateur');
+  function send(e,x){ try{ fetch(U,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},
+    body:JSON.stringify({p:{e:e,p:location.pathname,r:ref,us:utm.us,um:utm.um,uc:utm.uc,ut:utm.ut,v:v,d:dev,l:(navigator.language||'').slice(0,5),x:x||''}})}).catch(function(){}); }catch(err){} }
+  window.mlzTrack=send;
+  var src=(utm.us||ref||'direct').replace(/[^a-zA-Z0-9]/g,'').slice(0,24)||'direct';
+  function tagStripe(){ try{ document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){ var u=new URL(a.href); u.searchParams.set('client_reference_id',v+'_'+src); a.href=u.toString(); }); }catch(e){} }
+  send('pageview'); tagStripe();
+  document.addEventListener('click',function(ev){ var a=ev.target&&ev.target.closest?ev.target.closest('a'):null; if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.indexOf('buy.stripe.com')>=0){ tagStripe(); var yb=document.getElementById('btYear'); send('clic_abonnement',(yb&&yb.classList.contains('on'))?'annuel':'mensuel'); }
+    else if(h.indexOf('MatchLyz-Mac')>=0) send('telechargement','mac');
+    else if(h.indexOf('MatchLyz-Windows')>=0) send('telechargement','windows');
+    else if(h==='#tarifs') send('clic_tarifs');
+    else if(h==='#download') send('clic_essai');
+    else if(h.indexOf('billing.stripe.com')>=0) send('clic_gerer_abonnement');
+  },true);
+  var s50=0,s90=0; window.addEventListener('scroll',function(){ var d=document.documentElement, pr=(window.scrollY+window.innerHeight)/Math.max(1,d.scrollHeight); if(!s50&&pr>.5){s50=1;send('scroll','50');} if(!s90&&pr>.9){s90=1;send('scroll','90');} },{passive:true});
+  ['heroVid','demoVid'].forEach(function(id){ var el=document.getElementById(id); if(el)el.addEventListener('play',function(){ if(!el.muted||id==='demoVid')send('video',id); },{once:true}); });
+}catch(e){}})();
 </script>
 </body>
 </html>

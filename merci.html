@@ -50,5 +50,13 @@
   </div>
   <div class="foot">Un souci ? Écris-nous : <a href="mailto:contact@matchlyz.com">contact@matchlyz.com</a></div>
 </div>
+<script>
+(function(){try{
+  var K='sb_publishable_tPQGnwz9tHPDsqpQfjtJgQ_TAizrla3', U='https://jxdllldczacbojonscpm.supabase.co/rest/v1/rpc/mlz_track', ss=null; try{ ss=window.sessionStorage; }catch(e){}
+  var v=(ss&&ss.getItem('mlz_v'))||'', utm={}; try{ utm=JSON.parse((ss&&ss.getItem('mlz_utm'))||'{}'); }catch(e){}
+  fetch(U,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},
+    body:JSON.stringify({p:{e:'achat_confirme',p:location.pathname,r:(ss&&ss.getItem('mlz_ref'))||'',us:utm.us||'',um:utm.um||'',uc:utm.uc||'',ut:utm.ut||'',v:v,d:(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'ordinateur'),l:(navigator.language||'').slice(0,5),x:''}})}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>
