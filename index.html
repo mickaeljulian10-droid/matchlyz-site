@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MatchLyz — L'analyse vidéo football, simple et pro</title>
-<meta name="description" content="MatchLyz : analysez vos matchs, suivez vos joueurs par IA, créez vos stats et montez vos séquences. Simple, puissant, Mac & Windows. Dès 9,90 €/mois.">
+<meta name="description" content="MatchLyz : analysez vos matchs, suivez vos joueurs par IA, créez vos stats et montez vos séquences. Simple, puissant, Mac & Windows. Essai gratuit 15 jours, offres dès 14,90 €/mois.">
 <link rel="icon" href="https://raw.githubusercontent.com/mickaeljulian10-droid/matchlyz-app/main/BANDEAU%20MATCHLYZ.png">
 <meta property="og:title" content="MatchLyz — L'analyse vidéo football, simple et pro">
 <meta property="og:description" content="Taggez vos matchs, suivez vos joueurs par IA, créez vos stats et montez vos séquences.">
@@ -137,8 +137,11 @@
   .toggle button{border:0;background:transparent;color:var(--mut);font-weight:800;padding:10px 22px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:15px}
   .toggle button.on{background:var(--green);color:#fff}
   .toggle .save{font-size:11px;opacity:.9}
-  .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:30px auto 0}
-  @media(max-width:720px){.plans{grid-template-columns:1fr}}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:30px auto 0;text-align:left}
+  @media(max-width:900px){.plans{grid-template-columns:1fr;max-width:460px}}
+  .plan .eq{color:var(--green);font-size:12.5px;font-weight:800;margin:-12px 0 14px;min-height:16px}
+  .plan li.inc{font-weight:800;color:var(--ink)}
+  .plan .btn{width:100%}
   .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 14px 34px rgba(16,40,30,.05)}
   .plan.pop{border-color:var(--green);box-shadow:0 20px 50px rgba(11,161,103,.18)}
   .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:900;letter-spacing:1px;color:#fff;background:var(--green);padding:5px 14px;border-radius:999px}
@@ -359,12 +362,12 @@
 
 <!-- WHY -->
 <section><div class="wrap">
-  <div class="center-h"><div class="h2 reveal">Pourquoi choisir MatchLyz ?</div><p class="lead reveal">Un prix amateur, une qualité pro.</p></div>
+  <div class="center-h"><div class="h2 reveal">Pourquoi choisir MatchLyz ?</div><p class="lead reveal">Les outils des analystes pros, en français, à prix juste.</p></div>
   <div class="wgrid">
     <div class="wcard reveal"><div class="n">01</div><h4>Simple &amp; intuitif</h4><p>Pris en main en quelques minutes, sans formation.</p></div>
     <div class="wcard reveal"><div class="n">02</div><h4>Tout-en-un</h4><p>Analyse, tactique, stats, montage : une seule app.</p></div>
     <div class="wcard reveal"><div class="n">03</div><h4>Suivi IA</h4><p>Le suivi automatique des joueurs, en un clic.</p></div>
-    <div class="wcard reveal"><div class="n">04</div><h4>Prix imbattable</h4><p>La qualité pro à prix amateur, sans engagement.</p></div>
+    <div class="wcard reveal"><div class="n">04</div><h4>Prix juste</h4><p>Les fonctions des logiciels pros, deux offres claires, sans engagement.</p></div>
     <div class="wcard reveal"><div class="n">05</div><h4>Mac &amp; Windows</h4><p>Fonctionne hors-ligne, partout, tout le temps.</p></div>
     <div class="wcard reveal"><div class="n">06</div><h4>Factures auto</h4><p>Facture PDF envoyée à chaque paiement. Idéal clubs.</p></div>
   </div>
@@ -372,14 +375,15 @@
 
 <!-- PRICING -->
 <section id="tarifs" style="background:var(--alt)"><div class="wrap center-h">
-  <div class="h2 reveal">Un prix simple, tout inclus</div>
-  <p class="lead reveal">La même application complète. Essayez 15 jours gratuitement, sans carte.</p>
-  <div class="toggle reveal"><button id="btMonth" class="on" onclick="setCycle('month')">Mensuel</button><button id="btYear" onclick="setCycle('year')">Annuel <span class="save">· 2 mois offerts</span></button></div>
+  <div class="h2 reveal">Deux offres, sans engagement</div>
+  <p class="lead reveal">Essayez toutes les fonctions Pro gratuitement pendant 15 jours, sans carte bancaire.</p>
+  <div class="toggle reveal"><button id="btMonth" class="on" onclick="setCycle('month')">Mensuel</button><button id="btYear" onclick="setCycle('year')">Annuel <span class="save">· jusqu'à −30 %</span></button></div>
   <div class="plans">
-    <div class="plan reveal"><h3>Essai gratuit</h3><div class="price"><span>0 €</span></div><div class="cyc">15 jours · sans carte bancaire</div><ul><li>Toutes les fonctionnalités</li><li>1 e-mail = 1 ordinateur</li><li>Aucun engagement</li></ul><a class="btn btn-ghost" href="#download">Télécharger l'app</a></div>
-    <div class="plan pop reveal"><div class="badge">LE PLUS CHOISI</div><h3>MatchLyz</h3><div class="price"><span data-price="pro">9,90 €</span><small data-per="pro">/mois</small></div><div class="cyc" data-cyc="pro">Facturé mensuellement, sans engagement</div><ul><li>Tagging, Suivi IA, Terrain tactique</li><li>Statistiques &amp; rapports PDF</li><li>Montage, voix off &amp; export 4K</li><li>Mises à jour incluses</li></ul><a class="btn btn-green" id="ctaPro" href="https://buy.stripe.com/4gM6oI9KW4244dEdwibAs0t">S'abonner</a></div>
+    <div class="plan reveal"><h3>Essai gratuit</h3><div class="price"><span>0 €</span></div><div class="cyc">15 jours · sans carte bancaire</div><div class="eq"></div><ul><li>Toutes les fonctions Pro</li><li>1 e-mail = 1 ordinateur</li><li>Aucun engagement</li></ul><a class="btn btn-ghost" href="#download">Télécharger l'app</a></div>
+    <div class="plan reveal"><h3>Essentiel</h3><div class="price"><span data-price="ess">14,90 €</span><small data-per="ess">/mois</small></div><div class="cyc" data-cyc="ess">Facturé mensuellement, sans engagement</div><div class="eq" data-eq="ess"></div><ul><li>Tag des actions &amp; catalogue</li><li>Arrêt sur image &amp; dessins</li><li>Statistiques &amp; rapports PDF</li><li>Tableau tactique (vue de dessus)</li><li>Montage, voix off &amp; export MP4</li></ul><a class="btn btn-dark" id="ctaEss" href="https://buy.stripe.com/fZubJ2e1c0PSfWm1NAbAs0y">Choisir Essentiel</a></div>
+    <div class="plan pop reveal"><div class="badge">RECOMMANDÉ</div><h3>Pro</h3><div class="price"><span data-price="pro">29,90 €</span><small data-per="pro">/mois</small></div><div class="cyc" data-cyc="pro">Facturé mensuellement, sans engagement</div><div class="eq" data-eq="pro"></div><ul><li class="inc">Tout Essentiel, plus :</li><li><span><b>Suivi IA des joueurs</b> : vitesse, distances, hors-jeu</span></li><li><span><b>Tag en direct</b> : caméra, OBS ou lien vidéo</span></li><li><span><b>Tableau tactique 3D</b></span></li><li>Mises à jour incluses</li></ul><a class="btn btn-green" id="ctaPro" href="https://buy.stripe.com/bJedRa8GS2Y0dOe77UbAs0A">Choisir Pro</a></div>
   </div>
-  <p class="reveal" style="max-width:640px;margin:18px auto 0;font-size:12.5px;color:var(--mut);line-height:1.6">Paiement sécurisé par Stripe · Résiliable à tout moment depuis « Gérer mon abonnement ». En vous abonnant, vous acceptez les <a href="/cgv.html" style="color:var(--green);text-decoration:underline">conditions générales de vente</a>. Accès immédiat : le droit de rétractation de 14 jours s'applique tant que votre code n'est pas activé dans l'application. TVA non applicable, art. 293 B du CGI.</p>
+  <p class="reveal" style="max-width:680px;margin:18px auto 0;font-size:12.5px;color:var(--mut);line-height:1.6">Changement d'offre à tout moment depuis « Gérer mon abonnement » (différence calculée au prorata). Paiement sécurisé par Stripe · Résiliable à tout moment. En vous abonnant, vous acceptez les <a href="/cgv.html" style="color:var(--green);text-decoration:underline">conditions générales de vente</a>. Accès immédiat : le droit de rétractation de 14 jours s'applique tant que votre code n'est pas activé dans l'application. TVA non applicable, art. 293 B du CGI.</p>
 </div></section>
 
 <!-- DOWNLOAD -->
@@ -397,11 +401,13 @@
 <section id="faq" style="background:var(--alt)"><div class="wrap">
   <div class="center-h"><div class="h2 reveal">Questions fréquentes</div></div>
   <div style="margin-top:26px">
-    <details class="rv reveal"><summary>Comment fonctionne l'essai gratuit ?</summary><p>Téléchargez MatchLyz, ouvrez l'app et entrez votre e-mail : 15 jours gratuits. Un essai = un e-mail + un ordinateur.</p></details>
+    <details class="rv reveal"><summary>Comment fonctionne l'essai gratuit ?</summary><p>Téléchargez MatchLyz, ouvrez l'app et entrez votre e-mail : 15 jours gratuits avec toutes les fonctions Pro. Un essai = un e-mail + un ordinateur.</p></details>
+    <details class="rv reveal"><summary>Quelle différence entre Essentiel et Pro ?</summary><p>Essentiel couvre l'analyse de match au quotidien : tag des actions, arrêt sur image et dessins, statistiques, tableau tactique et montage. Pro ajoute le suivi IA des joueurs (vitesse, distances, hors-jeu), le tag en direct et le tableau tactique 3D. Vous pouvez changer d'offre à tout moment depuis « Gérer mon abonnement ».</p></details>
     <details class="rv reveal"><summary>Comment j'active mon abonnement ?</summary><p>Après paiement, vous recevez un code par e-mail. Collez-le dans l'app, cliquez « Activer ».</p></details>
     <details class="rv reveal"><summary>Ça marche sur Mac et Windows ?</summary><p>Oui, sur Mac (Intel &amp; Apple Silicon) et Windows.</p></details>
     <details class="rv reveal"><summary>Puis-je résilier quand je veux ?</summary><p>Oui, sans engagement, depuis votre <a href="https://billing.stripe.com/p/login/8x2dRa5uG0PSfWm2REbAs00" style="color:var(--green)">espace abonnement</a>. L'accès reste actif jusqu'à la fin de la période payée.</p></details>
     <details class="rv reveal"><summary>Reçois-je une facture ?</summary><p>Oui, automatiquement par e-mail (PDF) à chaque paiement.</p></details>
+    <details class="rv reveal"><summary>Je suis un club ou une académie : avez-vous un tarif ?</summary><p>Oui, écrivez-nous à <a href="mailto:contact@matchlyz.com" style="color:var(--green)">contact@matchlyz.com</a> en indiquant le nombre de postes : nous vous faisons un devis.</p></details>
   </div>
 </div></section>
 
@@ -426,8 +432,16 @@
 
 <script>
   document.getElementById('yr').textContent=new Date().getFullYear();
-  var PRICING={month:{price:'9,90 €',per:'/mois',cyc:'Facturé mensuellement, sans engagement',link:'https://buy.stripe.com/4gM6oI9KW4244dEdwibAs0t'},year:{price:'99 €',per:'/an',cyc:'Facturé une fois par an (2 mois offerts)',link:'https://buy.stripe.com/aFaaEY1eqaqsdOe0JwbAs0u'}};
-  function setCycle(c){document.getElementById('btMonth').classList.toggle('on',c==='month');document.getElementById('btYear').classList.toggle('on',c==='year');var p=PRICING[c];document.querySelector('[data-price="pro"]').textContent=p.price;document.querySelector('[data-per="pro"]').textContent=p.per;document.querySelector('[data-cyc="pro"]').textContent=p.cyc;document.getElementById('ctaPro').href=p.link;}
+  /* Liens de paiement Stripe (offres Essentiel / Pro) */
+  var LINKS={essM:'https://buy.stripe.com/fZubJ2e1c0PSfWm1NAbAs0y',essY:'https://buy.stripe.com/fZu00k5uG2Y08tU3VIbAs0z',proM:'https://buy.stripe.com/bJedRa8GS2Y0dOe77UbAs0A',proY:'https://buy.stripe.com/5kQ5kEf5geGI39Aak6bAs0B'};
+  var PRICING={
+    month:{ess:{price:'14,90 €',per:'/mois',cyc:'Facturé mensuellement, sans engagement',eq:'',link:LINKS.essM},
+           pro:{price:'29,90 €',per:'/mois',cyc:'Facturé mensuellement, sans engagement',eq:'',link:LINKS.proM}},
+    year: {ess:{price:'149 €',per:'/an',cyc:'Facturé une fois par an · 2 mois offerts',eq:'soit 12,42 €/mois',link:LINKS.essY},
+           pro:{price:'249 €',per:'/an',cyc:'Facturé une fois par an · −30 %',eq:'soit 20,75 €/mois',link:LINKS.proY}}};
+  function setCycle(c){document.getElementById('btMonth').classList.toggle('on',c==='month');document.getElementById('btYear').classList.toggle('on',c==='year');
+    ['ess','pro'].forEach(function(k){var p=PRICING[c][k];document.querySelector('[data-price="'+k+'"]').textContent=p.price;document.querySelector('[data-per="'+k+'"]').textContent=p.per;document.querySelector('[data-cyc="'+k+'"]').textContent=p.cyc;document.querySelector('[data-eq="'+k+'"]').textContent=p.eq;document.getElementById(k==='ess'?'ctaEss':'ctaPro').href=p.link;});
+    try{ if(window.mlzTagStripe) window.mlzTagStripe(); }catch(e){}}
   setCycle('month');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
@@ -471,9 +485,10 @@
   window.mlzTrack=send;
   var src=(utm.us||ref||'direct').replace(/[^a-zA-Z0-9]/g,'').slice(0,24)||'direct';
   function tagStripe(){ try{ document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){ var u=new URL(a.href); u.searchParams.set('client_reference_id',v+'_'+src); a.href=u.toString(); }); }catch(e){} }
+  window.mlzTagStripe=tagStripe;
   send('pageview'); tagStripe();
   document.addEventListener('click',function(ev){ var a=ev.target&&ev.target.closest?ev.target.closest('a'):null; if(!a)return; var h=a.getAttribute('href')||'';
-    if(h.indexOf('buy.stripe.com')>=0){ tagStripe(); var yb=document.getElementById('btYear'); send('clic_abonnement',(yb&&yb.classList.contains('on'))?'annuel':'mensuel'); }
+    if(h.indexOf('buy.stripe.com')>=0){ tagStripe(); var yb=document.getElementById('btYear'); send('clic_abonnement',((yb&&yb.classList.contains('on'))?'annuel':'mensuel')+(a.id==='ctaEss'?'_essentiel':'_pro')); }
     else if(h.indexOf('MatchLyz-Mac')>=0) send('telechargement','mac');
     else if(h.indexOf('MatchLyz-Windows')>=0) send('telechargement','windows');
     else if(h==='#tarifs') send('clic_tarifs');
