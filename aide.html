@@ -302,6 +302,9 @@ let tm; $('#q').addEventListener('input',e=>{clearTimeout(tm);const v=e.target.v
 $('#chips').innerHTML=['Vidéo introuvable','Code d\'activation','Micro','Disque externe','Calibrage','Exporter la vidéo'].map(t=>'<a href="#/q/'+encodeURIComponent(t)+'">'+t+'</a>').join('');
 document.addEventListener('click',e=>{const f=e.target.closest('figure .fr img');if(f){$('#lb img').src=f.src;$('#lb').classList.add('on');}});
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
+// Mode app : les liens e-mail et externes s'ouvrent hors de l'app (navigateur / logiciel de mail)
+if(document.documentElement.classList.contains('app'))document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(/^mailto:/.test(h)||(/^https?:/.test(h)&&!/matchlyz\.com\/aide/.test(h))||/^\/(?!aide)/.test(h)){e.preventDefault();window.open(a.href,'_blank');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on');});
 window.addEventListener('hashchange',route); route();
 </script>
