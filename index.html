@@ -393,7 +393,7 @@
   <div class="h2 reveal" style="margin-top:10px">Compatible Mac &amp; Windows</div>
   <p class="lead reveal">Installez l'app, lancez votre essai gratuit — ou collez votre code d'abonnement.</p>
   <div class="cta reveal" style="justify-content:center;margin-top:24px">
-    <a class="btn btn-green" href="https://github.com/mickaeljulian10-droid/matchlyz-app/releases/latest/download/MatchLyz-Windows.zip">⊞ Windows</a>
+    <a class="btn btn-green" href="https://apps.microsoft.com/detail/9N0THT3756NW?hl=fr-fr&amp;gl=FR" target="_blank" rel="noopener">⊞ Windows · Microsoft Store</a>
     <a class="btn btn-dark" href="https://github.com/mickaeljulian10-droid/matchlyz-app/releases/latest/download/MatchLyz-Mac.dmg"> Mac</a>
   </div>
 </div></section>
@@ -492,7 +492,7 @@
   document.addEventListener('click',function(ev){ var a=ev.target&&ev.target.closest?ev.target.closest('a'):null; if(!a)return; var h=a.getAttribute('href')||'';
     if(h.indexOf('buy.stripe.com')>=0){ tagStripe(); var yb=document.getElementById('btYear'); send('clic_abonnement',((yb&&yb.classList.contains('on'))?'annuel':'mensuel')+(a.id==='ctaEss'?'_essentiel':'_pro')); }
     else if(h.indexOf('MatchLyz-Mac')>=0) send('telechargement','mac');
-    else if(h.indexOf('MatchLyz-Windows')>=0) send('telechargement','windows');
+    else if(h.indexOf('MatchLyz-Windows')>=0||h.indexOf('apps.microsoft.com')>=0) send('telechargement','windows');
     else if(h==='#tarifs') send('clic_tarifs');
     else if(h==='#download') send('clic_essai');
     else if(h.indexOf('billing.stripe.com')>=0) send('clic_gerer_abonnement');
